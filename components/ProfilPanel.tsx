@@ -10,10 +10,9 @@ interface ProfilPanelProps {
 const TIMELINE = [
   { when: "bac", what: "Bac général, spécialité NSI, mathématiques — option grec" },
   { when: "2023 — 2026", what: "BUT Informatique, parcours RACA — IUT d'Amiens · diplômé" },
-  { when: "2026 — 2029", what: "Cycle ingénieur TIPS (Technologies de l'Information pour la Santé) — EiJV, UPJV" },
+  { when: "stage · 2025", what: "ALPHA IDF — AutoLISP / modélisation CAO" },
   { when: "stage · 2026", what: "AAEML80 — plateforme de mentoring, conçue et déployée en solo" },
-  { when: "stage", what: "ALPHA IDF — AutoLISP / modélisation CAO" },
-  { when: "été 2026", what: "Amazon — préparateur de commandes en entrepôt logistique" },
+  { when: "2026 — 2029", what: "Cycle ingénieur TIPS (Technologies de l'Information pour la Santé) — EiJV, UPJV" },
   { when: "objectif", what: "Trouver une alternance de 2 ans dès septembre 2027 — la quête continue" },
 ];
 

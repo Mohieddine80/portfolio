@@ -108,7 +108,8 @@ body {
   color: var(--gold);
   text-transform: uppercase;
   margin-bottom: 14px;
-  opacity: 0.85;
+  opacity: 1;
+  text-shadow: 0 1px 2px rgba(20, 15, 30, 0.85), 0 0 12px rgba(20, 15, 30, 0.6);
 }
 
 /* ── Hero ───────────────────────────────────── */
@@ -493,8 +494,7 @@ body {
 .panel-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(10, 8, 16, 0.55);
-  backdrop-filter: blur(2px);
+  background: rgba(10, 8, 16, 0.62);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.35s;
@@ -517,6 +517,7 @@ body {
   border-left: 1px solid rgba(232, 176, 75, 0.3);
   transform: translateX(100%);
   transition: transform 0.4s ease;
+  will-change: transform;
   z-index: 601;
   padding: 48px 32px;
   overflow-y: auto;
@@ -594,8 +595,7 @@ body {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(10, 8, 16, 0.65);
-  backdrop-filter: blur(3px);
+  background: rgba(10, 8, 16, 0.72);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s;
@@ -1025,4 +1025,56 @@ body {
 @keyframes comboPulse {
   0%, 100% { opacity: 0.3; }
   50% { opacity: 0.85; }
+}
+
+/* ── Chapitre 01 : losange du mentorat (animation) ── */
+#constellation .mentor-flow {
+  offset-distance: 0%;
+  opacity: 0;
+  animation: mentorFlow 4s ease-in-out infinite;
+}
+
+#constellation .mentor-flow--soft {
+  animation-duration: 5s;
+}
+
+@keyframes mentorFlow {
+  0% { offset-distance: 0%; opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+#constellation .mentor-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mentorHalo 2.4s ease-out infinite;
+}
+
+@keyframes mentorHalo {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+#constellation .mentee {
+  animation: menteeGlow 4s ease-in-out infinite;
+}
+#constellation .mentee--1 { animation-delay: -3s; }
+#constellation .mentee--2 { animation-delay: -1s; }
+#constellation .mentee--3 { animation-delay: 0s; }
+
+@keyframes menteeGlow {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #constellation * { animation: none !important; }
+  #constellation .mentor-flow { display: none; }
+}
+
+/* ── Perf : on fige les animations de fond quand le profil ou un projet est ouvert ── */
+body:has(.panel.open) *,
+body:has(.modal-overlay.open) * {
+  animation-play-state: paused !important;
 }

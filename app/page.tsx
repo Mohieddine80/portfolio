@@ -20,7 +20,7 @@ const CHAPTERS: (ChapterModalData & {
   illustration: React.ReactNode;
 })[] = [
   {
-    tag: "chapitre 01 — le réseau",
+    tag: "chapitre 01 — le mentorat",
     title: "AAEML80",
     body: "Une plateforme de mentoring web et mobile, construite seul pendant un stage de trois mois. Huit tables, des rôles, un chat en temps réel, un système de matching — et une application mobile pour rester connecté partout.",
     stack: ["next.js", "supabase", "expo", "resend"],
