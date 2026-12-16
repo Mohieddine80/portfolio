@@ -62,14 +62,14 @@ export default function OngoingProjects({ nextId, nextLabel }: { nextId: string;
         </p>
       </header>
 
-      <article className="ongoing-project" ref={essorRef}>
+      <article className="ongoing-project ongoing-project--stack" ref={essorRef}>
         <div className="ongoing-text">
           <div className="chapter-tag">{t({ fr: "projet perso — ESSOR", en: "personal project — ESSOR" })}</div>
           <h3 className="serif-title">ESSOR</h3>
           <p>
             {t({
-              fr: "Un équipement connecté pour les footballeurs, et les sportifs en général. Des capteurs intégrés dans un maillot de compression mesurent l'effort de chaque joueur, puis les données arrivent en direct sur une appli et sur le tableau de bord des préparateurs physiques. Essor, comme l'élan qui fait progresser.",
-              en: "Connected gear for footballers, and athletes in general. Sensors built into a compression shirt measure each player's effort, then the data flows live to an app and to the fitness coaches' dashboard. Essor is French for a rise, the drive that makes you progress.",
+              fr: "Un équipement connecté pour les footballeurs, et les sportifs en général. Un boîtier amovible, glissé en haut du dos d'un maillot de compression, enregistre l'effort de chaque joueur pendant le match. Après le match, les données passent par une appli et le cloud jusqu'au tableau de bord des préparateurs physiques. Essor, comme l'élan qui fait progresser.",
+              en: "Connected gear for footballers, and athletes in general. A removable pod, held at the top of the back of a compression shirt, records each player's effort during the match. Afterwards, the data travels through an app and the cloud to the fitness coaches' dashboard. Essor is French for a rise, the drive that makes you progress.",
             })}
           </p>
           <PhaseTrack steps={ESSOR_STEPS} />
