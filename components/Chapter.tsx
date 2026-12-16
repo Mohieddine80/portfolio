@@ -1,8 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useLang } from "@/lib/i18n";
+import NextButton from "@/components/NextButton";
 
 interface ChapterProps {
+  id: string;
+  next?: { id: string; label: string };
   tag: string;
   title: string;
   body: string;
@@ -14,6 +18,8 @@ interface ChapterProps {
 }
 
 export default function Chapter({
+  id,
+  next,
   tag,
   title,
   body,
@@ -23,6 +29,7 @@ export default function Chapter({
   illustration,
   onCta,
 }: ChapterProps) {
+  const { t } = useLang();
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -43,7 +50,7 @@ export default function Chapter({
   }, []);
 
   return (
-    <section className="chapter" data-tag={tag} ref={sectionRef}>
+    <section className="chapter" id={id} data-tag={tag} ref={sectionRef}>
       <div className={`chapter-inner${reverse ? " reverse" : ""}`}>
         <div className="chapter-text">
           <div className="chapter-tag">{tag}</div>
@@ -55,11 +62,12 @@ export default function Chapter({
             ))}
           </div>
           <button className="chapter-cta" data-cursor={ctaLabel} onClick={onCta}>
-            voir le chapitre
+            {t({ fr: "voir le chapitre", en: "view chapter" })}
           </button>
         </div>
         <div className="illus">{illustration}</div>
       </div>
+      {next && <NextButton targetId={next.id} label={next.label} />}
     </section>
   );
 }

@@ -1,0 +1,728 @@
+
+/* ════════════════════════════════════════════
+   Projets en cours (ESSOR + mémoire)
+   ════════════════════════════════════════════ */
+.ongoing {
+  position: relative;
+  padding: 120px 8vw 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 90px;
+  scroll-margin-top: 0;
+}
+
+.ongoing-head {
+  text-align: center;
+  max-width: 620px;
+}
+
+.ongoing-head h2 {
+  font-size: clamp(40px, 6.5vw, 76px);
+  line-height: 0.95;
+  margin-bottom: 14px;
+  color: #fbf6ee;
+  text-shadow: 0 4px 30px rgba(20, 15, 30, 0.35);
+}
+
+.ongoing-head p {
+  color: #fbf6ee;
+  opacity: 0.9;
+  text-shadow: 0 1px 10px rgba(20, 15, 30, 0.45);
+}
+
+.ongoing-project {
+  width: 100%;
+  max-width: 1120px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 56px;
+  align-items: center;
+  padding: 44px;
+  border-radius: 22px;
+  background: rgba(20, 15, 30, 0.42);
+  border: 1px solid rgba(232, 176, 75, 0.28);
+  box-shadow: 0 30px 80px rgba(10, 8, 16, 0.25);
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.ongoing-project.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ongoing-project--reverse > .ongoing-text {
+  order: 2;
+}
+
+.ongoing-text h3 {
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1;
+  margin-bottom: 16px;
+  color: #fbf6ee;
+}
+
+.ongoing-text > p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #e6dfd3;
+  margin-bottom: 22px;
+}
+
+.ongoing-text > .ongoing-note {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: rgba(232, 176, 75, 0.85);
+  text-transform: uppercase;
+  margin-top: 18px;
+}
+
+/* ── Frise d'avancement ── */
+.phase {
+  margin-bottom: 22px;
+}
+
+.phase-now {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #1d1830;
+  background: var(--gold);
+  padding: 7px 14px;
+  border-radius: 30px;
+  margin-bottom: 18px;
+  max-width: 100%;
+  line-height: 1.4;
+}
+
+.phase-now-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1d1830;
+  animation: phaseBlink 1.6s ease-in-out infinite;
+}
+
+@keyframes phaseBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.phase-track {
+  list-style: none;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  position: relative;
+}
+
+.phase-track::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  right: 6px;
+  height: 1px;
+  background: rgba(243, 239, 233, 0.25);
+}
+
+.phase-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 8px;
+}
+
+.phase-dot {
+  position: relative;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 239, 233, 0.5);
+  background: #241d38;
+}
+
+.phase-step.is-done .phase-dot {
+  background: #cfc9dd;
+  border-color: #cfc9dd;
+}
+
+.phase-step.is-now .phase-dot {
+  background: var(--gold);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 0 rgba(232, 176, 75, 0.6);
+  animation: phasePing 2s ease-out infinite;
+}
+
+@keyframes phasePing {
+  0% { box-shadow: 0 0 0 0 rgba(232, 176, 75, 0.6); }
+  100% { box-shadow: 0 0 0 12px rgba(232, 176, 75, 0); }
+}
+
+.phase-label {
+  font-family: "Space Mono", monospace;
+  font-size: 10.5px;
+  line-height: 1.35;
+  letter-spacing: 0.5px;
+  color: rgba(230, 223, 211, 0.6);
+}
+
+.phase-step.is-done .phase-label { color: #cfc9dd; }
+.phase-step.is-now .phase-label { color: var(--gold); }
+
+/* ── Schéma ESSOR ── */
+.essor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+#essor-schema {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.essor-shirt {
+  fill: rgba(207, 201, 221, 0.06);
+  stroke: #e6dfd3;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  opacity: 0.75;
+}
+
+.essor-wires line,
+.essor-wires path {
+  stroke: #e6dfd3;
+  stroke-width: 1;
+  fill: none;
+  opacity: 0.4;
+}
+
+.essor-waves path {
+  opacity: 0;
+  animation: essorWave 2.4s ease-out infinite;
+}
+.essor-waves path:nth-child(2) { animation-delay: 0.3s; }
+.essor-waves path:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes essorWave {
+  0% { opacity: 0; }
+  30% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+
+.essor-device rect:first-child,
+.essor-device line {
+  fill: rgba(20, 15, 30, 0.55);
+  stroke: #e6dfd3;
+  stroke-width: 1.2;
+}
+
+.essor-bar {
+  fill: var(--gold);
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: essorBar 1.8s ease-in-out infinite;
+}
+.essor-bar--2 { animation-delay: -0.6s; }
+.essor-bar--3 { animation-delay: -1.2s; }
+
+@keyframes essorBar {
+  0%, 100% { transform: scaleY(0.45); }
+  50% { transform: scaleY(1); }
+}
+
+.essor-chart {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-dasharray: 120;
+  animation: essorChart 4s ease-in-out infinite;
+}
+
+@keyframes essorChart {
+  0% { stroke-dashoffset: 120; }
+  45%, 80% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -120; }
+}
+
+.essor-flow {
+  offset-distance: 0%;
+  opacity: 0;
+  animation-name: mentorFlow;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.essor-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.essor-hit {
+  fill: transparent;
+}
+
+.essor-dot {
+  fill: #cfc9dd;
+  transition: fill 0.3s ease;
+}
+
+.essor-halo {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.essor-node text {
+  font-family: "Space Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  fill: rgba(243, 239, 233, 0.75);
+  text-transform: uppercase;
+  transition: fill 0.3s ease;
+}
+
+.essor-node.is-later .essor-dot {
+  fill: transparent;
+  stroke: #cfc9dd;
+  stroke-dasharray: 2 2;
+}
+
+.essor-node.is-active .essor-dot,
+.essor-node:focus-visible .essor-dot {
+  fill: var(--gold);
+  stroke: var(--gold);
+}
+
+.essor-node.is-active text {
+  fill: var(--gold);
+}
+
+.essor-node.is-active .essor-halo {
+  animation: mentorHalo 1.8s ease-out infinite;
+}
+
+.essor-info {
+  min-height: 210px;
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: rgba(10, 8, 16, 0.35);
+  border: 1px solid rgba(243, 239, 233, 0.12);
+}
+
+.essor-info-step {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.essor-info h4 {
+  font-size: 26px;
+  line-height: 1.05;
+  color: #fbf6ee;
+  margin-bottom: 8px;
+  animation: essorInfoIn 0.45s ease;
+}
+
+.essor-info p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #e6dfd3;
+  margin-bottom: 14px;
+}
+
+.essor-info .stack {
+  margin-bottom: 14px;
+}
+
+@keyframes essorInfoIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.essor-pager {
+  display: flex;
+  gap: 6px;
+}
+
+.essor-pager button {
+  width: 18px;
+  height: 4px;
+  padding: 0;
+  border: none;
+  border-radius: 2px;
+  background: rgba(243, 239, 233, 0.25);
+  cursor: pointer;
+  transition: background 0.3s ease, width 0.3s ease;
+}
+
+.essor-pager button.is-active {
+  width: 34px;
+  background: var(--gold);
+}
+
+/* ── Visionneuse du mémoire (tapis + EMG) ── */
+.gait {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gait-belt {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 26px 0 22px;
+}
+
+.gait-zone {
+  font-family: "Space Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(243, 239, 233, 0.75);
+  padding: 12px 6px;
+  border: 1px solid rgba(243, 239, 233, 0.22);
+  background: rgba(10, 8, 16, 0.3);
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.gait-zone:first-of-type { border-radius: 10px 0 0 10px; }
+.gait-zone:last-of-type { border-radius: 0 10px 10px 0; }
+
+.gait-zone:hover {
+  border-color: rgba(232, 176, 75, 0.6);
+}
+
+.gait-zone.is-active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #1d1830;
+  font-weight: 700;
+}
+
+.gait-runner {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  transition: left 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.gait-runner span {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 14px rgba(232, 176, 75, 0.8);
+  animation: gaitStep 0.7s ease-in-out infinite;
+}
+
+@keyframes gaitStep {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.gait-speed {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(243, 239, 233, 0.5);
+}
+
+.gait-arrow {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(243, 239, 233, 0.15), var(--gold));
+  position: relative;
+}
+
+.gait-arrow::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -3px;
+  border-left: 7px solid var(--gold);
+  border-top: 3.5px solid transparent;
+  border-bottom: 3.5px solid transparent;
+}
+
+.gait-screen {
+  margin: 0;
+  padding: 10px 10px 0;
+  border-radius: 12px;
+  background: #0d0b14;
+  border: 1px solid rgba(243, 239, 233, 0.15);
+  box-shadow: 0 20px 50px rgba(10, 8, 16, 0.4);
+}
+
+.gait-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  animation: essorInfoIn 0.5s ease;
+}
+
+.gait-screen figcaption {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #cfc9dd;
+  padding: 12px 4px 14px;
+}
+
+/* ════════════════════════════════════════════
+   Navigation du récit
+   ════════════════════════════════════════════ */
+.read-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 600;
+  background: linear-gradient(90deg, #cfc9dd, var(--gold));
+  transform-origin: left;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+.section-rail {
+  position: fixed;
+  right: 26px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 450;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.rail-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: none;
+  border: none;
+  padding: 2px 0;
+  cursor: pointer;
+  color: #fbf6ee;
+}
+
+.rail-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid rgba(251, 246, 238, 0.75);
+  background: rgba(20, 15, 30, 0.35);
+  transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+.rail-item.is-active .rail-dot {
+  background: var(--gold);
+  border-color: var(--gold);
+  transform: scale(1.45);
+  box-shadow: 0 0 12px rgba(232, 176, 75, 0.7);
+}
+
+.rail-label {
+  font-size: 10.5px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: rgba(20, 15, 30, 0.6);
+  opacity: 0;
+  transform: translateX(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+.rail-label b {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.rail-item:hover .rail-label,
+.rail-item:focus-visible .rail-label,
+.rail-item.is-active .rail-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.section-rail:hover .rail-item.is-active:not(:hover) .rail-label {
+  opacity: 0.45;
+}
+
+.rail-hint {
+  margin-top: 4px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: rgba(251, 246, 238, 0.45);
+}
+
+/* ── Bouton « chapitre suivant » ── */
+.next-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: #fbf6ee;
+  cursor: pointer;
+  padding: 10px 18px;
+  margin-top: 10px;
+}
+
+.next-btn-kicker {
+  font-size: 10.5px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.next-btn-label {
+  font-family: "Big Shoulders Display", sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: 0.5px;
+  text-shadow: 0 1px 10px rgba(20, 15, 30, 0.5);
+}
+
+.next-btn-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  position: relative;
+  transition: background 0.3s ease, transform 0.3s ease;
+  animation: nextBob 2.2s ease-in-out infinite;
+}
+
+.next-btn-arrow::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 9px;
+  height: 9px;
+  border-right: 1.5px solid var(--gold);
+  border-bottom: 1.5px solid var(--gold);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.next-btn:hover .next-btn-arrow {
+  background: rgba(232, 176, 75, 0.15);
+}
+
+@keyframes nextBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+.chapter .next-btn {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+}
+
+/* Bouton d'entrée sous le titre */
+.hero-start {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+.hero-start.next-btn {
+  margin: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .ongoing-project {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding: 28px 22px;
+  }
+  .ongoing-project--reverse > .ongoing-text {
+    order: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .essor-node text {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 768px) {
+  .section-rail {
+    display: none;
+  }
+  .ongoing {
+    padding: 100px 5vw 70px;
+    gap: 60px;
+  }
+  .phase-track {
+    grid-auto-flow: row;
+    gap: 10px;
+  }
+  .phase-track::before {
+    top: 6px;
+    bottom: 6px;
+    left: 6px;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+  .phase-step {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .chapter {
+    padding-bottom: 140px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ongoing-project,
+  .ongoing-project * ,
+  .next-btn-arrow,
+  .read-progress {
+    animation: none !important;
+    transition: none !important;
+  }
+  .ongoing-project { opacity: 1; transform: none; }
+  .essor-flow { display: none; }
+}

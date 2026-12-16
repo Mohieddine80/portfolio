@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { useLang } from "@/lib/i18n";
 
 export interface ChapterMedia {
   type: "image" | "video";
@@ -25,6 +26,7 @@ interface ProjectModalProps {
 }
 
 export default function ProjectModal({ chapter, isOpen, onClose }: ProjectModalProps) {
+  const { t } = useLang();
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
@@ -53,15 +55,15 @@ export default function ProjectModal({ chapter, isOpen, onClose }: ProjectModalP
       <div className={`modal-wrap${isOpen ? " open" : ""}`} role="dialog" aria-modal="true" aria-label={chapter?.title}>
         {chapter && (
           <div className="modal">
-            <button className="modal-close mono" onClick={onClose} data-cursor="fermer">
-              fermer ✕
+            <button className="modal-close mono" onClick={onClose} data-cursor={t({ fr: "fermer", en: "close" })}>
+              {t({ fr: "fermer ✕", en: "close ✕" })}
             </button>
 
             <div className="chapter-tag">{chapter.tag}</div>
             <h2 className="serif-title modal-title">{chapter.title}</h2>
 
             {media.length === 0 ? (
-              <div className="modal-placeholder mono">captures bientôt disponibles</div>
+              <div className="modal-placeholder mono">{t({ fr: "captures bientôt disponibles", en: "screenshots coming soon" })}</div>
             ) : (
               <div className="modal-gallery-wrap">
                 <div className="modal-gallery-single">
@@ -93,7 +95,7 @@ export default function ProjectModal({ chapter, isOpen, onClose }: ProjectModalP
                         className="gallery-arrow gallery-arrow--left mono"
                         onClick={() => setActiveIndex((i) => i - 1)}
                         disabled={activeIndex === 0}
-                        aria-label="Média précédent"
+                        aria-label={t({ fr: "Média précédent", en: "Previous media" })}
                         data-cursor="‹"
                       >
                         ‹
@@ -102,7 +104,7 @@ export default function ProjectModal({ chapter, isOpen, onClose }: ProjectModalP
                         className="gallery-arrow gallery-arrow--right mono"
                         onClick={() => setActiveIndex((i) => i + 1)}
                         disabled={activeIndex === media.length - 1}
-                        aria-label="Média suivant"
+                        aria-label={t({ fr: "Média suivant", en: "Next media" })}
                         data-cursor="›"
                       >
                         ›
@@ -118,7 +120,7 @@ export default function ProjectModal({ chapter, isOpen, onClose }: ProjectModalP
                         key={i}
                         className={`gallery-dot${i === activeIndex ? " gallery-dot--active" : ""}`}
                         onClick={() => setActiveIndex(i)}
-                        aria-label={`Média ${i + 1}`}
+                        aria-label={`${t({ fr: "Média", en: "Media" })} ${i + 1}`}
                       />
                     ))}
                   </div>
@@ -140,9 +142,9 @@ export default function ProjectModal({ chapter, isOpen, onClose }: ProjectModalP
                     target="_blank"
                     rel="noopener noreferrer"
                     className="modal-link mono"
-                    data-cursor="ouvrir"
+                    data-cursor={t({ fr: "ouvrir", en: "open" })}
                   >
-                    voir en ligne ↗
+                    {t({ fr: "voir en ligne ↗", en: "view live ↗" })}
                   </a>
                 )}
                 {chapter.repoUrl && (
@@ -151,9 +153,9 @@ export default function ProjectModal({ chapter, isOpen, onClose }: ProjectModalP
                     target="_blank"
                     rel="noopener noreferrer"
                     className="modal-link modal-link--outline mono"
-                    data-cursor="ouvrir"
+                    data-cursor={t({ fr: "ouvrir", en: "open" })}
                   >
-                    voir le code ↗
+                    {t({ fr: "voir le code ↗", en: "view code ↗" })}
                   </a>
                 )}
               </div>

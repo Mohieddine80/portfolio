@@ -1,13 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { useEffect, useRef } from "react";
 import Constellation from "@/components/illustrations/Constellation";
-
-interface HeroProps {
-  onOpenPanel: () => void;
-}
+import { useLang } from "@/lib/i18n";
+import NextButton from "@/components/NextButton";
 
 function BirdSvg({ className }: { className?: string }) {
   return (
@@ -27,10 +23,9 @@ function BirdSvg({ className }: { className?: string }) {
   );
 }
 
-export default function Hero({ onOpenPanel }: HeroProps) {
+export default function Hero() {
+  const { t } = useLang();
   const bgRef = useRef<HTMLDivElement>(null);
-  const router = useRouter();
-  const [parchmentOpening, setParchmentOpening] = useState(false);
 
   useEffect(() => {
     const bg = bgRef.current;
@@ -42,14 +37,8 @@ export default function Hero({ onOpenPanel }: HeroProps) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  function handleParchmentClick() {
-    if (parchmentOpening) return;
-    setParchmentOpening(true);
-    setTimeout(() => router.push("/contact"), 220);
-  }
-
   return (
-    <section className="hero">
+    <section className="hero" id="top">
       {/* ── Parallax background layer ── */}
       <div className="hero-bg" ref={bgRef}>
         {/* Clouds — behind overlay for atmospheric depth */}
@@ -102,52 +91,6 @@ export default function Hero({ onOpenPanel }: HeroProps) {
         <BirdSvg className="bird bird--sm" />
       </div>
 
-      {/* ── Parchment — lien vers /contact ── */}
-      <div
-        className={`parchment-hotspot${parchmentOpening ? " opening" : ""}`}
-        onClick={handleParchmentClick}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            handleParchmentClick();
-          }
-        }}
-        role="button"
-        tabIndex={0}
-        aria-label="Aller à la page contact"
-        data-cursor="contact"
-      >
-        <div className="parchment-halo" aria-hidden="true" />
-        <Image
-          src="/parchment.png"
-          alt=""
-          width={90}
-          height={110}
-          className="parchment-img"
-          priority
-        />
-      </div>
-
-      {/* ── Character — cliquable, avec idle animation ── */}
-      <div
-        className="character-hotspot"
-        data-cursor="profil"
-        onClick={onOpenPanel}
-        role="button"
-        aria-label="Ouvrir le profil"
-        tabIndex={0}
-        onKeyDown={(e) => e.key === "Enter" && onOpenPanel()}
-      >
-        <Image
-          src="/character.png"
-          alt="personnage encapuchonné"
-          width={200}
-          height={220}
-          className="character-img"
-          priority
-        />
-      </div>
-
       {/* ── Title & subtitle ── */}
       <h1 className="serif-title">
         MOHIEDDINE
@@ -155,15 +98,18 @@ export default function Hero({ onOpenPanel }: HeroProps) {
         HAMOUDI
       </h1>
       <p>
-        Élève ingénieur en Technologies de l&apos;Information pour la Santé.
-        L&apos;histoire de trois projets que j&apos;ai construits, de zéro
-        jusqu&apos;à la mise en ligne.
+        {t({
+          fr: "Élève ingénieur en Technologies de l'Information pour la Santé. Deux projets en cours, et l'histoire de trois autres que j'ai construits de zéro jusqu'à la mise en ligne.",
+          en: "Health Information Technology engineering student. Two projects in progress, and the story of three more I built from scratch to launch.",
+        })}
       </p>
 
-      <div className="scroll-hint">
-        <span>scroll</span>
-        <span className="line" />
-      </div>
+      <NextButton
+        targetId="en-cours"
+        kicker={t({ fr: "commencer", en: "start" })}
+        label={t({ fr: "mes projets en cours", en: "what I'm working on" })}
+        className="hero-start"
+      />
     </section>
   );
 }
