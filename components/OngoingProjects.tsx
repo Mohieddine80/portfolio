@@ -94,8 +94,8 @@ export default function OngoingProjects({ nextId, nextLabel }: { nextId: string;
           </h3>
           <p>
             {t({
-              fr: "Un travail de groupe sur la façon dont le corps passe de la marche à la course, et inversement. Sur tapis de course, on enregistre l'activité électrique de huit muscles des jambes (l'EMG) et les paramètres de la foulée, pour les comparer ensuite aux études menées sur des sujets sains et fatigués.",
-              en: "A group project on how the body switches from walking to running, and back. On a treadmill, we record the electrical activity of eight leg muscles (EMG) and stride parameters, then compare them with studies on healthy and fatigued subjects.",
+              fr: "Un travail de groupe sur la façon dont le corps passe de la marche à la course, et inversement. Sur tapis de course, on enregistre l'activité électrique de huit muscles des jambes (l'EMG), les paramètres de la foulée et la pression sous les pieds, pour les comparer ensuite aux études menées sur des sujets sains et fatigués.",
+              en: "A group project on how the body switches from walking to running, and back. On a treadmill, we record the electrical activity of eight leg muscles (EMG), stride parameters and the pressure under the feet, then compare them with studies on healthy and fatigued subjects.",
             })}
           </p>
           <PhaseTrack steps={MEMOIRE_STEPS} />
